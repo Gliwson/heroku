@@ -13,7 +13,8 @@ import java.util.List;
 @Service
 public class ImportSheetsGoogleJson {
 
-    private static final String URLGOOGLE = "https://script.google.com/macros/s/AKfycbxbXbG3Gb5sEM2kfRxrFrtQEqSo0dgv_v9ZC4uvRjjLRLnJY8ZH/exec";
+    @Value("${sheets.import.url:}")
+    private String urlGoogle;
     private MapperJsonToPointDto mapperJsonToPointDto;
 
     public ImportSheetsGoogleJson(MapperJsonToPointDto mapperJsonToPointDto) {
@@ -22,7 +23,7 @@ public class ImportSheetsGoogleJson {
 
     public List<RowDTO> getJson() {
         RestTemplate restTemplate = new RestTemplate();
-        String stringJson = restTemplate.getForObject(URLGOOGLE, String.class);
+        String stringJson = restTemplate.getForObject(urlGoogle, String.class);
         Gson gson = new Gson();
         ListJsonDTO user = gson.fromJson(stringJson, ListJsonDTO.class);
         return user.getUser();
